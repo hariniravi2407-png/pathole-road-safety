@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Report Pothole</title>
+
+  <style>
+
+    body{
+      margin:0;
+      padding:0;
+      font-family:Arial, sans-serif;
+      background:#0f2027;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .container{
+      width:90%;
+      max-width:400px;
+      background:#1c1c1c;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+    }
+
+    h1{
+      color:#ff4b2b;
+      margin-bottom:20px;
+    }
+
+    input,
+    textarea,
+    button{
+      width:100%;
+      padding:12px;
+      margin-top:12px;
+      border:none;
+      border-radius:8px;
+      box-sizing:border-box;
+      font-size:15px;
+    }
+
+    textarea{
+      height:100px;
+      resize:none;
+    }
+
+    button{
+      background:#ff4b2b;
+      color:white;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    button:hover{
+      opacity:0.9;
+    }
+
+    #location{
+      margin-top:15px;
+      color:#00ffcc;
+      font-size:14px;
+    }
+
+    img{
+      width:100%;
+      margin-top:15px;
+      border-radius:10px;
+      display:none;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Pothole Report 🚧</h1>
+
+    <input
+      type="file"
+      id="photo"
+      accept="image/*"
+    >
+
+    <img id="preview">
+
+    <textarea
+      id="problem"
+      placeholder="Describe the pothole problem..."
+    ></textarea>
+
+    <button onclick="getLocation()">
+      Get Location 📍
+    </button>
+
+    <p id="location">
+      Location not fetched
+    </p>
+
+    <button onclick="submitReport()">
+      Submit Report
+    </button>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Officer Dashboard</title>
+
+  <style>
+
+    body{
+      margin:0;
+      padding:20px;
+      font-family:Arial;
+      background:#0f2027;
+      color:white;
+    }
+
+    h1{
+      text-align:center;
+      color:#ff4b2b;
+    }
+
+    .login-box{
+      text-align:center;
+      margin-top:100px;
+    }
+
+    input{
+      padding:12px;
+      width:250px;
+      border:none;
+      border-radius:8px;
+      margin-top:10px;
+    }
+
+    button{
+      padding:12px 20px;
+      background:#ff4b2b;
+      color:white;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+    .card{
+      background:#1c1c1c;
+      padding:20px;
+      margin-bottom:20px;
+      border-radius:12px;
+    }
+
+    img{
+      width:100%;
+      max-width:300px;
+      border-radius:10px;
+      margin-top:10px;
+    }
+
+    #dashboard{
+      display:none;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+
+  <div class="login-box" id="loginBox">
+
+    <h1>Officer Login 🔒</h1>
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter Officer Password"
+    >
+
+    <br>
+
+    <button onclick="login()">
+      Login
+    </button>
+
+  </div>
+
+
+  <!-- DASHBOARD -->
+
+  <div id="dashboard">
+
+    <h1>Reported Potholes 🚧</h1>
+
+    <div id="reports"></div>
+
+  </div>
+
+
+  <script>
+
+    // LOGIN SYSTEM
+
+    function login(){
+
+      const password =
+        document.getElementById("password").value;
+
+      // CHANGE PASSWORD HERE
+
+      if(password === "admin123"){
+
+        document.getElementById("loginBox").style.display =
+          "none";
+
+        document.getElementById("dashboard").style.display =
+          "block";
+
+        loadReports();
+
+      }
+
+      else{
+
+        alert("Wrong Password");
+
+      }
+
+    }
+
+
+
+    // LOAD REPORTS
+
+    function loadReports(){
+
+      let reports =
+        JSON.parse(localStorage.getItem("reports")) || [];
+
+      let output = "";
+
+      reports.forEach((r,index)=>{
+
+        output += `
+
+          <div class="card">
+
+            <h2>Report ${index+1}</h2>
+
+            <img src="${r.image}">
+
+            <p>
+              <b>Problem:</b>
+              ${r.problem}
+            </p>
+
+            <p>
+              <b>Location:</b>
+              ${r.location}
+            </p>
+
+            <button onclick="deleteReport(${index})">
+              Delete Report
+            </button>
+
+          </div>
+
+        `;
+
+      });
+
+      document.getElementById("reports").innerHTML =
+        output;
+
+    }
+
+
+
+    // DELETE REPORT
+
+    function deleteReport(index){
+
+      let reports =
+        JSON.parse(localStorage.getItem("reports")) || [];
+
+      reports.splice(index,1);
+
+      localStorage.setItem(
+        "reports",
+        JSON.stringify(reports)
+      );
+
+      loadReports();
+
+    }
+
+  </script>
+
+</body>
+
+</html>
